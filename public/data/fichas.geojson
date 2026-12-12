@@ -1,0 +1,280 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.67756046434164,
+          -13.674880995432563
+        ]
+      },
+      "properties": {
+        "codigoRegistro": "001",
+        "sectorComunidad": "Sector Central Andahuaylillas",
+        "fechaRecojo": "2024-08-15",
+        "estudiante": "María Quispe Huamán",
+        "entrevistado": "Juana Mamani Ccorimanya",
+        "dni": "23xxxxx1",
+        "apellidosFamilia": "Mamani Ccorimanya",
+        "nombreFamiliaVisible": "Puede aparecer el nombre o apellido de nuestra familia",
+        "usoActual": [],
+        "materialMuros": "Adobe tradicional",
+        "materialMurosOtro": null,
+        "materialTecho": "Teja artesanal",
+        "materialTechoOtro": null,
+        "materialPuertas": "Madera tallada",
+        "materialPuertasOtro": null,
+        "materialVentanas": "Madera con marco colonial",
+        "materialVentanasOtro": null,
+        "acabadoFachada": "Enlucido de barro con cal",
+        "acabadoFachadaOtro": null,
+        "colorMuros": "Blanco colonial",
+        "colorPuertas": "Azul añil",
+        "colorVentanas": null,
+        "alturaEdificacion": "2 pisos",
+        "estadoConservacion": "Bueno",
+        "danosVisibles": [],
+        "observacionesDanos": "Muro frontal restaurado con técnicas vernáculas tradicionales.",
+        "elementosValor": [],
+        "elementosValorOtro": null,
+        "avisoPublicitario": null,
+        "avisoDescripcion": null,
+        "relacionCalle": "Alineada",
+        "relacionCalleOtro": null,
+        "tienePatio": "Si",
+        "tieneHuerto": "Si",
+        "observacionesAdicionales": null,
+        "antiguedad": "Más de 50 años",
+        "anioConstruccion": "1968",
+        "constructorConocido": "Si",
+        "constructorNombre": "Don Faustino Mamani (abuelo de la familia)",
+        "tuvoCambios": "Si",
+        "cambiosDetalle": "Se techó el patio interior con teja artesanal y se restauró la fachada con cal viva.",
+        "tieneHistoria": "Si",
+        "historiaTexto": "La familia cuenta que la casa fue construida con adobe hecho a mano por los propios abuelos, con ayuda de la comunidad en un 'ayni'. Conserva un balcón de madera de cedro traído del valle.",
+        "costumbres": [],
+        "archivoFamiliar": [],
+        "historiaFutura": "Que los jóvenes conozcan cómo se construía con adobe y por qué el ayni era tan importante.",
+        "autorizaciones": [],
+        "idModelo": "MANZANA-Q",
+        "anioRegistro": 2026,
+        "actualizadoEn": "2026-11-14T23:10:37.145Z",
+        "fotos": [
+          {
+            "url": "/images/001-1787969012351-1.png",
+            "label": "Foto 1"
+          },
+          {
+            "url": "/images/001-1788582947436-2.png",
+            "label": "Foto 2"
+          }
+        ],
+        "videos": [
+          {
+            "url": "/media/001/001-video-1787969012351-1.mp4",
+            "label": "WhatsApp Video 2026-08-26 at 9.32.31 PM.mp4"
+          }
+        ],
+        "pdfs": [
+          {
+            "url": "/media/001/001-doc-1787969012354-1.pdf",
+            "label": "CribeDistribution.pdf"
+          },
+          {
+            "url": "/media/001/001-doc-1788582947455-2.pdf",
+            "label": "ESTRUCTURA GRAFICA.pdf"
+          }
+        ],
+        "actualizadoPor": "admin",
+        "vinculoActualizado": "2026-10-17T16:39:34.855Z",
+        "visiblePublico": true,
+        "audios": [],
+        "audioHistoriaUrl": null,
+        "fichaCatastralPdf": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.67788373844802,
+          -13.674088800377746
+        ]
+      },
+      "properties": {
+        "codigoRegistro": "002",
+        "sectorComunidad": "Sector Andahuaylillas Central",
+        "fechaRecojo": "2026-08-28",
+        "estudiante": "Juan Pérez",
+        "entrevistado": "Don Carlos Quispe",
+        "dni": null,
+        "apellidosFamilia": "Quispe Huamán",
+        "nombreFamiliaVisible": null,
+        "usoActual": [
+          "Vivienda",
+          "Comercio"
+        ],
+        "materialMuros": "Adobe",
+        "materialMurosOtro": null,
+        "materialTecho": "Teja artesanal",
+        "materialTechoOtro": null,
+        "materialPuertas": "Madera",
+        "materialPuertasOtro": null,
+        "materialVentanas": "Madera",
+        "materialVentanasOtro": null,
+        "acabadoFachada": "Enlucido de barro",
+        "acabadoFachadaOtro": null,
+        "colorMuros": "Blanco hueso",
+        "colorPuertas": "Azul añil",
+        "colorVentanas": null,
+        "alturaEdificacion": "2 pisos",
+        "estadoConservacion": "Bueno",
+        "danosVisibles": [
+          "Grietas pequeñas",
+          "Desprendimiento de revoque"
+        ],
+        "observacionesDanos": "Grietas superficiales en muro lateral izquierdo",
+        "elementosValor": [],
+        "elementosValorOtro": null,
+        "avisoPublicitario": null,
+        "avisoDescripcion": null,
+        "relacionCalle": "Alineada",
+        "relacionCalleOtro": null,
+        "tienePatio": "Si",
+        "tieneHuerto": "Si",
+        "observacionesAdicionales": null,
+        "antiguedad": null,
+        "anioConstruccion": null,
+        "constructorConocido": null,
+        "constructorNombre": null,
+        "tuvoCambios": null,
+        "cambiosDetalle": null,
+        "tieneHistoria": null,
+        "historiaTexto": "Vivienda tradicional transmitida por tres generaciones familiares.",
+        "costumbres": [],
+        "archivoFamiliar": [],
+        "historiaFutura": null,
+        "autorizaciones": [],
+        "idModelo": "MANZANA-Q",
+        "anioRegistro": 2026,
+        "actualizadoEn": "2026-09-05T04:25:53.372Z",
+        "fotos": [
+          {
+            "url": "/images/002-1788582353356-1.png",
+            "label": "Foto 2"
+          },
+          {
+            "url": "/images/002-1788582353361-2.png",
+            "label": "Foto 1"
+          },
+          {
+            "url": "/images/002-1788582353366-3.png",
+            "label": "Foto 3"
+          }
+        ],
+        "videos": [],
+        "pdfs": [],
+        "actualizadoPor": "admin",
+        "vinculoActualizado": "2026-10-17T16:39:34.855Z"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.67734020113323,
+          -13.674627095792307
+        ]
+      },
+      "properties": {
+        "codigoRegistro": "003",
+        "sectorComunidad": "Sector Plaza",
+        "fechaRecojo": "2025-08-28",
+        "estudiante": "Oasis",
+        "entrevistado": "Condori Ramos",
+        "dni": null,
+        "apellidosFamilia": "Condori Ramos",
+        "nombreFamiliaVisible": null,
+        "usoActual": [],
+        "materialMuros": "Piedra",
+        "materialMurosOtro": null,
+        "materialTecho": "Teja andina",
+        "materialTechoOtro": null,
+        "materialPuertas": null,
+        "materialPuertasOtro": null,
+        "materialVentanas": null,
+        "materialVentanasOtro": null,
+        "acabadoFachada": null,
+        "acabadoFachadaOtro": null,
+        "colorMuros": null,
+        "colorPuertas": null,
+        "colorVentanas": null,
+        "alturaEdificacion": null,
+        "estadoConservacion": "Regular",
+        "danosVisibles": [
+          "Humedad"
+        ],
+        "observacionesDanos": null,
+        "elementosValor": [],
+        "elementosValorOtro": null,
+        "avisoPublicitario": null,
+        "avisoDescripcion": null,
+        "relacionCalle": null,
+        "relacionCalleOtro": null,
+        "tienePatio": null,
+        "tieneHuerto": null,
+        "observacionesAdicionales": null,
+        "antiguedad": null,
+        "anioConstruccion": null,
+        "constructorConocido": null,
+        "constructorNombre": null,
+        "tuvoCambios": null,
+        "cambiosDetalle": null,
+        "tieneHistoria": null,
+        "historiaTexto": null,
+        "costumbres": [],
+        "archivoFamiliar": [],
+        "historiaFutura": null,
+        "autorizaciones": [],
+        "idModelo": "MANZANA-Q",
+        "anioRegistro": 2026,
+        "actualizadoEn": "2026-09-06T04:15:06.137Z",
+        "fotos": [
+          {
+            "url": "/images/003-1787968972510-1.png",
+            "label": "Foto 1"
+          }
+        ],
+        "videos": [
+          {
+            "url": "/media/003/003-video-1787968972515-1.mp4",
+            "label": "WhatsApp Video 2026-08-26 at 9.32.31 PM.mp4"
+          }
+        ],
+        "pdfs": [
+          {
+            "url": "/media/003/003-doc-1787968972521-1.pdf",
+            "label": "FICHA OBSERVACIONAL DE LA VIVIENDA.pdf"
+          }
+        ],
+        "actualizadoPor": "admin",
+        "audioHistoriaUrl": "/audio/003-audio-1788667037780.mp3",
+        "audios": [
+          {
+            "url": "/audio/003-audio-1788667037780.mp3",
+            "label": "Testimonio Don Condori - Construcción tradicional"
+          },
+          {
+            "url": "/audio/003-audio-1788667037780.mp3",
+            "label": "Historia oral - Teja andina y faena comunal"
+          }
+        ],
+        "vinculoActualizado": "2026-10-17T16:39:34.855Z"
+      }
+    }
+  ]
+}

@@ -1,0 +1,260 @@
+/* ═══════════════════════════════════════════════════════════
+   GeoVisor Qoriorqo — Refinamiento Estético y de Interfaz
+   ══════════════════════════════════════════════════════════ */
+
+/* ── Sidebar & Header ───────────────────────────────────── */
+.sidebar {
+  background: #FAFBFD;
+}
+
+.sidebar-header {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FAFBFD 100%);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.07);
+}
+
+.tab.tab-full {
+  width: 100%;
+  justify-content: center;
+}
+
+/* ── Acordeones Colapsables del Sidebar ─────────────────── */
+.ui-accordion {
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border-soft);
+  border-radius: 12px;
+  padding: 0.7rem 0.8rem;
+  margin-bottom: 0.85rem;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+  transition: border-color var(--tr-fast), box-shadow var(--tr-fast);
+}
+
+.ui-accordion:hover {
+  border-color: var(--clr-border);
+}
+
+.ui-accordion[open] {
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+}
+
+.accordion-trigger {
+  list-style: none;
+  cursor: pointer;
+  margin-bottom: 0;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.accordion-trigger::-webkit-details-marker {
+  display: none;
+}
+
+.accordion-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.accordion-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.accordion-chevron {
+  width: 15px;
+  height: 15px;
+  color: var(--clr-text-3);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), color var(--tr-fast);
+  flex-shrink: 0;
+}
+
+.ui-accordion[open] .accordion-chevron {
+  transform: rotate(180deg);
+  color: var(--clr-brand);
+}
+
+.accordion-body {
+  margin-top: 0.75rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--clr-border-soft);
+}
+
+/* ── Conjunto 3D y Catálogo ─────────────────────────────── */
+.conjunto-control {
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border-soft);
+  border-radius: 12px;
+  padding: 0.75rem;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+}
+
+.conjunto-progress-bar {
+  background: linear-gradient(90deg, var(--clr-brand), #E74C3C);
+}
+
+.catalog-card {
+  border-radius: 10px;
+  border: 1px solid var(--clr-border-soft);
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+}
+
+.catalog-card:hover {
+  transform: translateY(-1px);
+  border-color: rgba(192, 57, 43, 0.28);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+}
+
+.catalog-card.is-loaded {
+  border-left: 3px solid var(--clr-success);
+}
+
+.catalog-card.is-loading {
+  border-left: 3px solid var(--clr-info);
+}
+
+.catalog-card.is-failed {
+  border-left: 3px solid var(--clr-warning);
+}
+
+.catalog-filter-pill.active,
+.catalog-filter-pill:hover {
+  border-color: rgba(192, 57, 43, 0.35);
+}
+
+.catalog-search-input:focus {
+  border-color: var(--clr-brand);
+  box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.1);
+}
+
+/* ── Grid 2x2 Simétrico para Mapa Base ──────────────────── */
+.map-style-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+}
+
+.map-style-card {
+  border-radius: 9px;
+  padding: 0.55rem 0.65rem;
+  font-weight: 600;
+  transition: all var(--tr-fast);
+}
+
+.map-style-card.active {
+  border-color: var(--clr-brand);
+  background: var(--clr-brand-xlight);
+  color: var(--clr-brand);
+  box-shadow: 0 2px 8px rgba(192, 57, 43, 0.12);
+}
+
+.basemap-extra {
+  margin-top: 0.85rem;
+}
+
+.basemap-extra .toggle-row {
+  margin-top: 0.35rem;
+}
+
+.basemap-opacity-label {
+  display: block;
+  margin: 0.8rem 0 0.3rem;
+  font-size: 0.72rem;
+  color: var(--clr-text-2);
+}
+
+/* ── Topbar Glassmorphism Unificado ─────────────────────── */
+.topbar-title,
+.glass-btn {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(18px) saturate(1.8);
+  -webkit-backdrop-filter: blur(18px) saturate(1.8);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.glass-btn:hover {
+  background: #FFFFFF;
+  color: var(--clr-brand);
+  border-color: rgba(192, 57, 43, 0.32);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.1);
+}
+
+.topbar-pill-btn {
+  font-size: 0.74rem;
+  padding: 0.35rem 0.8rem;
+  gap: 6px;
+  display: flex;
+  align-items: center;
+}
+
+.topbar-pill-btn.is-hidden-default {
+  display: none;
+}
+
+.topbar-pill-btn .pill-label {
+  font-weight: 600;
+}
+
+/* ── Barra de Estado Flotante (Pill) ────────────────────── */
+.statusbar {
+  bottom: 0.8rem;
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+  width: auto;
+  max-width: calc(100% - 1.5rem);
+  border-radius: 999px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(16px) saturate(1.8);
+  -webkit-backdrop-filter: blur(16px) saturate(1.8);
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  padding: 0.34rem 1rem;
+  gap: 0.65rem;
+  white-space: nowrap;
+}
+
+#sb-status {
+  margin-left: 0.2rem;
+}
+
+@media (max-width: 768px) {
+  .statusbar {
+    bottom: calc(0.5rem + var(--safe-bottom));
+    max-width: calc(100% - 1rem);
+    padding: 0.3rem 0.75rem;
+    font-size: 0.68rem;
+    gap: 0.45rem;
+  }
+}
+
+/* ── Herramientas de Mapa, Brújula y Popups ─────────────── */
+#map-tools .map-tool-btn {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(14px) saturate(1.6);
+  -webkit-backdrop-filter: blur(14px) saturate(1.6);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+  transition: transform var(--tr-fast), color var(--tr-fast), border-color var(--tr-fast);
+}
+
+#map-tools .map-tool-btn:hover {
+  color: var(--clr-brand);
+  border-color: rgba(192, 57, 43, 0.3);
+  transform: translateY(-1px);
+}
+
+#north-compass {
+  filter: drop-shadow(0 4px 10px rgba(15, 23, 42, 0.22));
+  transition: transform 0.15s ease-out;
+}
+
+.maplibregl-popup-content {
+  border-radius: 14px !important;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.16) !important;
+  padding: 0.9rem !important;
+}

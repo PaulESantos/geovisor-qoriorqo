@@ -1,0 +1,23 @@
+# Secretos, servidor legado Node.js y backups
+backend/.env
+storage/.session-secret
+server/
+
+# Históricos y datos duplicados/privados fuera de despliegue web
+public/ifc/
+storage/ifc_historico/
+storage/subidas/
+public/data/subidas/
+storage/*.db-wal
+storage/*.db-shm
+
+# Entornos y artefactos locales
+node_modules/
+backend/.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+
+# Auditoría y scripts de prueba heredados
+INFORME_AUDITORIA_PROYECTO.docx
+test-*.mjs

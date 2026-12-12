@@ -1,0 +1,72 @@
+{
+  "type": "FeatureCollection",
+  "name": "Plantilla_Encuesta_Survey123_Andahuaylillas",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "urn:ogc:def:crs:OGC:1.3:CRS84"
+    }
+  },
+  "description": "Plantilla oficial GeoJSON para importación masiva de encuestas 'Ficha Observacional de la Vivienda' (Andahuaylillas 3D: Territorio y Patrimonio Vivo). Puede ser generada desde QGIS, ArcGIS Survey123 o scripts Python.",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.679378,
+          -13.675764
+        ]
+      },
+      "properties": {
+        "codigo_registro": "AND-001",
+        "sector_comunidad": "Sector Central",
+        "fecha_recojo": "2026-08-26",
+        "estudiante": "Nombre del Encuestador",
+        "entrevistado": "Nombre de la Persona Entrevistada",
+        "dni": "12345678",
+        "apellidos_familia": "Familia Ejemplo",
+        "nombre_familia_visible": "Puede aparecer el nombre o apellido de nuestra familia",
+        "uso_actual": "Vivienda, Comercio",
+        "material_muros": "Adobe",
+        "material_muros_otro": "",
+        "material_techo": "Teja artesanal",
+        "material_techo_otro": "",
+        "material_puertas": "Madera",
+        "material_puertas_otro": "",
+        "material_ventanas": "Madera",
+        "material_ventanas_otro": "",
+        "acabado_fachada": "Enlucido de barro",
+        "acabado_fachada_otro": "",
+        "color_muros": "Blanco hueso",
+        "color_puertas": "Azul añil",
+        "color_ventanas": "Marrón",
+        "altura_edificacion": "2 pisos",
+        "estado_conservacion": "Bueno",
+        "danos_visibles": "Grietas pequeñas, Desprendimiento de revoque",
+        "observaciones_danos": "Describir observaciones de los daños si existen",
+        "elementos_valor": "Portada de piedra, Balcón de madera, Ventanas talladas",
+        "elementos_valor_otro": "",
+        "aviso_publicitario": "No",
+        "aviso_descripcion": "",
+        "relacion_calle": "Alineada",
+        "relacion_calle_otro": "",
+        "tiene_patio": "Si",
+        "tiene_huerto": "Si",
+        "observaciones_adicionales": "Notas complementarias de la observación de campo",
+        "antiguedad": "Más de 50 años",
+        "anio_construccion": 1968,
+        "constructor_conocido": "Si",
+        "constructor_nombre": "Don Juan (abuelo)",
+        "tuvo_cambios": "Si",
+        "cambios_detalle": "Cambio de techumbre",
+        "tiene_historia": "Si",
+        "historia_texto": "Relato oral de la familia sobre la historia de la vivienda",
+        "costumbres": "Cultivar la tierra, Preparar comidas tradicionales, Hablar quechua",
+        "archivo_familiar": "Fotografías antiguas, Utensilios de la casa",
+        "historia_futura": "Mensaje que gustaría transmitir a las futuras generaciones",
+        "autorizaciones": "Autorizo utilizar fotografías de la vivienda, Autorizo utilizar testimonio o audio"
+      }
+    }
+  ]
+}

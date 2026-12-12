@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "foto": true,
+    "fichaObs": true,
+    "fotos": true,
+    "audios": true,
+    "videos": true,
+    "pdfs": true,
+    "relato": true,
+    "materiales": true,
+    "patologias": true,
+    "patrimonio": true,
+    "historico": true
+  },
+  "actualizadoEn": "2026-11-09T03:53:00.076Z"
+}

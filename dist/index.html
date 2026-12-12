@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#C0392B" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Portal 3D · Grupo Patrimonio Qoriorqo</title>
+  <link rel="icon" type="image/svg+xml" href="/geovisor/favicon.svg" />
+  <link rel="alternate icon" href="/geovisor/favicon.ico" />
+  <meta name="description" content="Visor cartográfico oficial y modelos 3D BIM del Grupo Patrimonio Qoriorqo." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://mt1.google.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:wght@700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script type="module" crossorigin src="/geovisor/assets/index-BaO5ndLd.js"></script>
+  <link rel="modulepreload" crossorigin href="/geovisor/assets/vendor-maplibre-BbOtOnLS.js">
+  <link rel="modulepreload" crossorigin href="/geovisor/assets/vendor-three-D0huFjY8.js">
+  <link rel="stylesheet" crossorigin href="/geovisor/assets/vendor-maplibre-KizArRWY.css">
+  <link rel="stylesheet" crossorigin href="/geovisor/assets/index-Bs9NihFI.css">
+</head>
+<body>
+  <div id="app">
+
+      <!-- ══════════ SIDEBAR ══════════ -->
+    <!-- Overlay para cerrar sidebar en móvil -->
+    <div id="sidebar-overlay" class="sidebar-overlay" aria-hidden="true"></div>
+
+    <aside id="sidebar" class="sidebar" role="complementary" aria-label="Panel de control">
+
+      <!-- Header -->
+      <div class="sidebar-header">
+        <div class="logo">
+          <!-- Logo SVG: escudo estilizado -->
+          <svg class="logo-icon" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="34" height="34" rx="8" fill="#C0392B"/>
+            <path d="M17 6 L27 13 V24 Q22 28 17 30 Q12 28 7 24 V13 Z" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.4)" stroke-width="1"/>
+            <path d="M12 18 L15.5 22 L22 15" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div class="logo-text">
+            <span class="logo-title">Qoriorqo</span>
+            <span class="logo-sub">Grupo Patrimonio</span>
+          </div>
+        </div>
+        <button id="btn-collapse-sidebar" class="icon-btn" title="Colapsar panel" aria-label="Colapsar panel lateral">
+          <!-- chevron-left -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Nav Tabs -->
+      <nav class="tabs" role="tablist" aria-label="Secciones">
+        <button class="tab active tab-full" data-tab="models" role="tab" id="tab-models"
+                aria-selected="true" aria-controls="content-models">
+          <!-- cube / box icon -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+            <polyline points="3.29 7 12 12 20.71 7"/>
+            <line x1="12" y1="22" x2="12" y2="12"/>
+          </svg>
+          Modelos 3D & Catálogo
+        </button>
+      </nav>
+
+      <!-- ══ TAB: MODELOS ══ -->
+      <div class="tab-content active" id="content-models" role="tabpanel" aria-labelledby="tab-models">
+
+        <!-- Upload Drop Zone -->
+        <div class="upload-zone" id="upload-zone" tabindex="0" aria-label="Zona de carga de archivos IFC">
+          <div class="upload-icon-wrap">
+            <!-- upload-cloud icon -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 16 12 12 8 16"/>
+              <line x1="12" y1="12" x2="12" y2="21"/>
+              <path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/>
+            </svg>
+          </div>
+          <p class="upload-title">Arrastra tu archivo <span class="badge-ifc">.IFC</span></p>
+          <p class="upload-hint">o haz clic para seleccionar · se gestiona y publica con histórico</p>
+          <input type="file" id="file-input" accept=".ifc" multiple hidden />
+          <button class="btn btn-primary btn-sm" id="btn-select-file" style="width:auto;">
+            <!-- file-plus icon -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="12" y1="18" x2="12" y2="12"/>
+              <line x1="9" y1="15" x2="15" y2="15"/>
+            </svg>
+            Seleccionar IFC
+          </button>
+        </div>
+
+        <!-- Batch Load Actions -->
+        <div class="section-block">
+          <div class="section-label">
+            <span>Carga Masiva</span>
+            <span class="count-badge" id="catalog-total-badge">65 IFCs</span>
+          </div>
+
+          <div class="conjunto-control">
+            <label class="conjunto-master" for="chk-conjunto-3d">
+              <input type="checkbox" id="chk-conjunto-3d" checked />
+              <span class="conjunto-master-text">
+                <strong>Conjunto 3D</strong>
+                <small id="conjunto-status">Iniciando carga automática…</small>
+              </span>
+            </label>
+            <div class="conjunto-actions">
+              <button type="button" class="btn btn-outline btn-xs" id="btn-fit-conjunto" title="Ajustar la cámara a todos los modelos cargados">⛶ Ajustar vista</button>
+              <button type="button" class="btn btn-outline btn-xs hidden" id="btn-stop-conjunto" title="Detener la carga en segundo plano">■ Detener</button>
+            </div>
+            <div class="conjunto-progress hidden" id="conjunto-progress">
+              <div class="conjunto-progress-bar" id="conjunto-progress-bar"></div>
+            </div>
+          </div>
+
+          <!-- Una sola fila de carga: Todo + grupos -->
+          <div class="load-row">
+            <button class="btn btn-primary btn-load-all" id="btn-load-all-ifc" title="Cargar todos los modelos IFC activos en segundo plano">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="15" height="15" aria-hidden="true">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+              </svg>
+              <span id="btn-load-all-label">Cargar Todos</span>
+            </button>
+            <button class="btn btn-outline btn-xs" id="btn-load-manzanas" title="Cargar Manzanas A-Z+">Manzanas</button>
+            <button class="btn btn-outline btn-xs" id="btn-load-zonas" title="Cargar Zonas Z1-Z37">Zonas</button>
+            <button class="btn btn-outline btn-xs" id="btn-load-modulos" title="Cargar Módulos">Módulos</button>
+          </div>
+        </div>
+
+        <!-- Catalog Browser -->
+        <div class="section-block">
+          <div class="section-label">
+            <span>Explorador de Modelos</span>
+            <span class="count-badge" id="catalog-filtered-count">67 de 67</span>
+          </div>
+
+          <!-- Search input -->
+          <div class="catalog-search-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input type="text" id="input-catalog-search" class="catalog-search-input" placeholder="Buscar manzana, zona o IFC..." />
+            <button type="button" id="btn-clear-search" class="search-clear-btn" title="Limpiar búsqueda">✕</button>
+          </div>
+
+          <!-- Category filter pills -->
+          <div class="catalog-filter-pills">
+            <button type="button" class="catalog-filter-pill active" data-filter="all">Todos</button>
+            <button type="button" class="catalog-filter-pill" data-filter="manzanas">Manzanas</button>
+            <button type="button" class="catalog-filter-pill" data-filter="zonas">Zonas</button>
+            <button type="button" class="catalog-filter-pill" data-filter="modulos">Módulos</button>
+          </div>
+
+          <div id="demo-files-list" class="catalog-cards-container">
+            <div class="empty-hint" style="padding:.75rem 0;">
+              <span>Inicializando catálogo…</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Búsqueda de Encuestas -->
+        <details class="section-block ui-accordion" id="search-elements-section">
+          <summary class="section-label accordion-trigger">
+            <span class="accordion-title">🔍 Buscar Encuestas</span>
+            <span class="accordion-meta">
+              <span class="count-badge" id="element-stats">0 encuestas</span>
+              <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </span>
+          </summary>
+
+          <div class="accordion-body">
+
+          <div class="catalog-search-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input type="text" id="input-element-search" class="catalog-search-input" placeholder="Buscar por nombre, código, familia..." />
+            <button type="button" id="btn-clear-element-search" class="search-clear-btn" title="Limpiar">✕</button>
+          </div>
+
+          <div class="element-type-pills" id="element-type-pills">
+            <button type="button" class="catalog-filter-pill active" data-modelo="">Todos</button>
+          </div>
+
+          <div id="element-results" class="element-results-list">
+            <div class="empty-hint" style="padding:.5rem 0;font-size:.72rem;">
+              Escribe al menos 2 caracteres para buscar encuestas
+            </div>
+          </div>
+          </div>
+        </details>
+
+        <!-- View Controls -->
+        <details class="section-block ui-accordion">
+          <summary class="section-label accordion-trigger">
+            <span class="accordion-title">Visualización 3D</span>
+            <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </summary>
+          <div class="accordion-body">
+            <div class="view-controls">
+              <label class="toggle-row" id="toggle-edges-row" tabindex="0" role="switch" aria-checked="true">
+                <span>Aristas (bordes)</span>
+                <div class="toggle" id="toggle-edges" aria-hidden="true"><div class="toggle-knob"></div></div>
+              </label>
+              <label class="toggle-row" id="toggle-wireframe-row" tabindex="0" role="switch" aria-checked="false">
+                <span>Modo Wireframe</span>
+                <div class="toggle" id="toggle-wireframe" aria-hidden="true"><div class="toggle-knob"></div></div>
+              </label>
+              <label class="toggle-row" id="toggle-transparent-row" tabindex="0" role="switch" aria-checked="false">
+                <span>Vista Transparente</span>
+                <div class="toggle" id="toggle-transparent" aria-hidden="true"><div class="toggle-knob"></div></div>
+              </label>
+            </div>
+            <div class="form-group">
+              <label for="opacity-slider">Opacidad del modelo</label>
+              <div class="slider-row">
+                <input type="range" id="opacity-slider" min="0.05" max="1" step="0.05" value="1" />
+                <span id="opacity-value" class="slider-val">100%</span>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- Capas del mapa -->
+        <details class="section-block ui-accordion">
+          <summary class="section-label accordion-trigger">
+            <span class="accordion-title">Mapa Base</span>
+            <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </summary>
+          <div class="accordion-body">
+            <div class="map-style-grid">
+              <button class="map-style-card active" data-style="streets" id="ms-streets">Calles</button>
+              <button class="map-style-card" data-style="satellite" id="ms-satellite">Satélite</button>
+              <button class="map-style-card" data-style="topo" id="ms-topo">Topografía</button>
+              <button class="map-style-card" data-style="white" id="ms-white">Blanco</button>
+            </div>
+
+            <div class="basemap-extra">
+              <label class="toggle-row" id="toggle-puntos-row" tabindex="0" role="switch" aria-checked="true">
+                <span>Puntos de encuesta</span>
+                <div class="toggle active" id="toggle-puntos" aria-hidden="true"><div class="toggle-knob"></div></div>
+              </label>
+              <label for="basemap-opacity" class="basemap-opacity-label">Transparencia del mapa base</label>
+              <div class="slider-row">
+                <input type="range" id="basemap-opacity" min="0.15" max="1" step="0.05" value="1" />
+                <span id="basemap-opacity-value" class="slider-val">100%</span>
+              </div>
+            </div>
+          </div>
+        </details>
+
+      </div><!-- /content-models -->
+
+    </aside><!-- /sidebar -->
+
+    <!-- """""""""" MAP AREA """""""""" -->
+    <main id="map-wrap" role="main">
+      <div id="map"></div>
+
+      <!-- Top Bar -->
+      <div class="topbar" role="toolbar" aria-label="Controles del mapa">
+        <button class="glass-btn" id="btn-toggle-sidebar" title="Panel lateral" aria-label="Alternar panel lateral">
+          <!-- menu icon -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6"  x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+
+        <div class="topbar-title" aria-label="Nombre del portal">
+          <span class="topbar-bim">Grupo Patrimonio Qoriorqo</span>
+          <span class="topbar-dt">Portal Cartográfico & 3D</span>
+        </div>
+
+        <div class="topbar-controls" id="topbar-controls">
+          <button class="glass-btn topbar-pill-btn is-hidden-default" id="btn-quick-ifc" title="Cargar y gestionar modelos IFC" aria-label="Gestionar Modelos IFC">
+            <span>🗂️</span> <span class="pill-label">Gestionar IFC</span>
+          </button>
+          <button class="glass-btn topbar-pill-btn" id="btn-quick-geojson" title="Cargar y gestionar encuestas GeoJSON" aria-label="Gestionar Encuestas GeoJSON">
+            <span>📍</span> <span class="pill-label">Gestionar GeoJSON</span>
+          </button>
+          <button class="glass-btn topbar-pill-btn" id="btn-simbologia" data-open-simbologia title="Colores, leyenda y filtros de las encuestas" aria-label="Estilo de encuestas">
+            <span>🎨</span> <span class="pill-label">Estilo</span>
+          </button>
+          <button class="glass-btn" id="btn-fly-home" title="Centrar en Andahuaylillas (Ciudad)" aria-label="Centrar en Andahuaylillas (Ciudad)">
+            <!-- home icon -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+              <polyline points="9 22 9 12 15 12 15 22"/>
+            </svg>
+          </button>
+          <button class="glass-btn" id="btn-toggle-3d" title="Alternar 3D / 2D" aria-label="Alternar vista 3D">
+            <span id="btn-3d-label">3D</span>
+          </button>
+          <div id="auth-chip-slot"></div>
+        </div>
+      </div>
+
+
+      <!-- Status Bar -->
+      <div class="statusbar" id="statusbar" role="status" aria-live="polite">
+        <span id="sb-coords" class="mono" aria-label="Coordenadas">Lat:  | Lon: </span>
+        <span class="sb-sep" aria-hidden="true">|</span>
+        <span id="sb-zoom"  class="mono" aria-label="Nivel de zoom">Zoom: </span>
+        <span class="sb-sep" aria-hidden="true">|</span>
+        <span id="sb-status">Cargando⬦</span>
+      </div>
+
+      <!-- Loading Overlay -->
+      <div class="loading-overlay hidden" id="loading-overlay" role="dialog" aria-modal="true" aria-label="Cargando modelo">
+        <div class="loading-card">
+          <div class="loader-ring" aria-hidden="true"></div>
+          <p id="loading-msg" class="loading-msg">Inicializando⬦</p>
+          <div class="progress-track" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+            <div class="progress-bar" id="progress-bar"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pick Mode Banner -->
+      <div class="pick-banner hidden" id="pick-banner" role="alert">
+        <!-- crosshair icon -->
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="22" y1="12" x2="18" y2="12"/>
+          <line x1="6"  y1="12" x2="2"  y2="12"/>
+          <line x1="12" y1="6"  x2="12" y2="2"/>
+          <line x1="12" y1="22" x2="12" y2="18"/>
+        </svg>
+        Haz clic en el mapa para ubicar el modelo
+        <button id="btn-cancel-pick" aria-label="Cancelar selección de ubicación">Cancelar</button>
+      </div>
+
+      <!-- Botón inferior derecho de contacto -->
+      <a id="btn-mas-info" class="mas-info-btn"
+         href="mailto:grupoqoriorqo@gmail.com?subject=M%C3%A1s%20informaci%C3%B3n%20%E2%80%94%20GeoVisor%20Qoriorqo"
+         title="Escríbenos: grupoqoriorqo@gmail.com"
+         target="_blank" rel="noopener" aria-label="Más información por correo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15" aria-hidden="true">
+          <rect x="2" y="4" width="20" height="16" rx="2"/>
+          <path d="M22 6l-10 7L2 6"/>
+        </svg>
+        <span>MÁS INFORMACIÓN</span>
+      </a>
+
+    </main><!-- /map-wrap -->
+  </div><!-- /app -->
+
+  <!-- ════════ PANEL DE SIMBOLOGÍA DE ENCUESTAS ════════ -->
+  <div id="simbologia-panel" class="simbologia-panel hidden" role="dialog" aria-modal="false" aria-label="Estilo de encuestas">
+    <div class="sp-header">
+      <div class="sp-title">
+        <span class="sp-icon">🎨</span>
+        <div>
+          <strong>Estilo de encuestas</strong>
+          <small>Colores, leyenda y filtros de los puntos GeoJSON</small>
+        </div>
+      </div>
+      <button type="button" class="sp-close" id="btn-sp-close" aria-label="Cerrar panel">✕</button>
+    </div>
+
+    <div class="sp-tabs">
+      <button type="button" class="sp-tab active" data-sp-tab="estilo">🎨 Colores</button>
+      <button type="button" class="sp-tab" data-sp-tab="filtros">🔎 Filtros</button>
+    </div>
+
+    <div class="sp-body">
+      <!-- ── Pestaña Colores ── -->
+      <div id="sp-panel-estilo" class="sp-pane active">
+        <div class="sp-subtitle">Estilos de demostración</div>
+        <div class="sp-presets" id="sp-presets">
+          <button type="button" data-preset="completeness">✅ Completitud</button>
+          <button type="button" data-preset="conservacion">🏚️ Conservación</button>
+          <button type="button" data-preset="material">🧱 Materiales</button>
+          <button type="button" data-preset="uso">🏠 Uso actual</button>
+          <button type="button" data-preset="anio">📅 Año</button>
+          <button type="button" data-preset="cobertura">📸 Multimedia</button>
+        </div>
+
+        <div class="sp-row">
+          <label for="sp-field">Colorear por</label>
+          <select id="sp-field" class="sp-select"></select>
+        </div>
+        <div class="sp-row">
+          <label for="sp-mode">Modo</label>
+          <select id="sp-mode" class="sp-select">
+            <option value="categorical">Valores únicos</option>
+            <option value="graduated">Graduado numérico</option>
+            <option value="single">Color único</option>
+          </select>
+        </div>
+
+        <div class="sp-row hidden" id="sp-single-row">
+          <label for="sp-single-color">Color único</label>
+          <input type="color" id="sp-single-color" value="#c0392b" />
+        </div>
+
+        <div id="sp-graduated-config" class="sp-graduated hidden">
+          <div class="sp-row">
+            <label for="sp-classes">Número de clases</label>
+            <input type="range" id="sp-classes" min="3" max="7" step="1" value="5" />
+            <span class="sp-range-val" id="sp-classes-val">5</span>
+          </div>
+          <div class="sp-ramp-label">Rampa de color</div>
+          <div class="sp-ramp" id="sp-ramp"></div>
+        </div>
+
+        <div class="sp-cat-head" id="sp-cat-head">
+          <span>Categorías</span>
+          <span class="sp-hint">Clic en el color para cambiarlo</span>
+        </div>
+        <div id="sp-categories" class="sp-cat-list"></div>
+
+        <label class="sp-check-row" for="sp-show-legend">
+          <span>Mostrar leyenda en el mapa</span>
+          <input type="checkbox" id="sp-show-legend" checked />
+        </label>
+
+        <div class="sp-actions">
+          <button type="button" class="sp-btn" id="sp-reset">↺ Restablecer</button>
+          <button type="button" class="sp-btn" id="sp-export">⬇ Exportar</button>
+          <button type="button" class="sp-btn" id="sp-import">⬆ Importar</button>
+          <input type="file" id="sp-import-file" accept=".json,application/json" hidden />
+        </div>
+        <p class="sp-footnote">Los colores se guardan automáticamente para tu usuario en este navegador.</p>
+      </div>
+
+      <!-- ── Pestaña Filtros ── -->
+      <div id="sp-panel-filtros" class="sp-pane">
+        <div class="sp-subtitle">Filtros rápidos</div>
+        <div class="sp-quick-pills" id="sp-quick-pills">
+          <button type="button" data-quick="todas" class="active">Todas</button>
+          <button type="button" data-quick="completo">Completas</button>
+          <button type="button" data-quick="parcial">Parciales</button>
+          <button type="button" data-quick="vacio">Sin datos</button>
+          <button type="button" data-quick="foto">Con foto</button>
+          <button type="button" data-quick="audio">Con audio</button>
+          <button type="button" data-quick="pdf">Con PDF</button>
+        </div>
+
+        <div class="sp-filter-summary" id="sp-filter-summary">Mostrando todas las encuestas</div>
+
+        <div class="sp-subtitle">Consulta por atributos</div>
+        <div class="sp-query-builder">
+          <select id="sp-q-field" class="sp-select"></select>
+          <select id="sp-q-op" class="sp-select"></select>
+          <div id="sp-q-value-wrap" class="sp-q-value-wrap"></div>
+          <button type="button" class="sp-btn sp-btn-primary" id="sp-add-cond">+ Añadir condición</button>
+        </div>
+        <div class="sp-row sp-logic-row">
+          <label for="sp-q-logic">Combinar condiciones</label>
+          <select id="sp-q-logic" class="sp-select">
+            <option value="AND">Todas (Y)</option>
+            <option value="OR">Alguna (O)</option>
+          </select>
+        </div>
+        <div id="sp-conditions" class="sp-conditions"></div>
+
+        <div class="sp-actions">
+          <button type="button" class="sp-btn" id="sp-clear-filters">🧹 Limpiar filtros</button>
+        </div>
+        <p class="sp-footnote">Los filtros solo ocultan puntos en el visor; no borran datos del GeoJSON.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Leyenda flotante de encuestas -->
+  <div id="simbolo-legend" class="simbolo-legend hidden" role="region" aria-label="Leyenda de encuestas">
+    <div class="sl-head">
+      <strong id="sl-title">Completitud</strong>
+      <button type="button" id="sl-collapse" title="Ocultar leyenda" aria-label="Ocultar leyenda">−</button>
+    </div>
+    <div class="sl-sub" id="sl-sub">0 encuestas</div>
+    <div class="sl-items" id="sl-items"></div>
+    <button type="button" class="sl-clear hidden" id="sl-clear">Limpiar filtros</button>
+  </div>
+
+  <div id="toast" role="status" aria-live="assertive"></div>
+
+  <!-- ════════ GESTOR DE ENCUESTAS GEOJSON (solo con sesión) ════════ -->
+  <div id="geojson-modal-overlay" class="geojson-modal-overlay hidden" role="dialog" aria-modal="true" aria-label="Gestor de Encuestas GeoJSON">
+    <div class="geojson-modal-card">
+      <!-- Header -->
+      <div class="gm-header">
+        <div class="gm-title">
+          <span class="gm-icon">📍</span>
+          <div>
+            <strong>Gestor de Encuestas GeoJSON</strong>
+            <small>Subir · Administrar puntos · Eliminar con respaldo · Restaurar histórico</small>
+          </div>
+        </div>
+        <button type="button" class="gm-close" id="btn-gm-close" aria-label="Cerrar">✕</button>
+      </div>
+
+      <!-- Pestañas del Gestor GeoJSON -->
+      <div class="gm-tabs">
+        <button type="button" class="gm-tab active" data-gm-tab="catalogo">📍 Catálogo de Puntos (<span id="gm-tab-count">0</span>)</button>
+        <button type="button" class="gm-tab" data-gm-tab="subir">📤 Subir / Importar</button>
+        <button type="button" class="gm-tab" data-gm-tab="historico">📜 Histórico de Puntos</button>
+        <button type="button" class="gm-export" id="btn-gm-export-csv" title="Exportar puntos a CSV (Excel)">📄 CSV</button>
+      </div>
+
+      <!-- ══ TAB 1: CATÁLOGO DE PUNTOS ══ -->
+      <div class="gm-panel" id="gm-panel-catalogo">
+        <!-- Toolbar con buscador, filtros y acciones masivas -->
+        <div class="gm-cat-toolbar">
+          <div class="gm-cat-search-box">
+            <span class="gm-search-icon">🔍</span>
+            <input type="text" class="gm-input gm-cat-search" id="gm-cat-search" placeholder="Buscar por código, familia, entrevistado, sector, material…" />
+          </div>
+          <div class="gm-cat-filters">
+            <select class="gm-select" id="gm-filter-sector">
+              <option value="">🏘️ Todos los sectores</option>
+            </select>
+            <select class="gm-select" id="gm-filter-ifc">
+              <option value="">🏢 Todos los modelos</option>
+              <option value="con-ifc">Con modelo IFC</option>
+              <option value="sin-ifc">Sin modelo IFC</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Barra de estado y acciones por lote -->
+        <div class="gm-batch-bar">
+          <div class="gm-batch-info">
+            <label class="gm-chk-label">
+              <input type="checkbox" id="gm-chk-all" />
+              <span>Seleccionar todos</span>
+            </label>
+            <span class="gm-sel-counter" id="gm-sel-counter">0 seleccionados</span>
+          </div>
+          <div class="gm-batch-actions">
+            <button type="button" class="btn-gm-danger" id="btn-gm-delete-selected" disabled title="Eliminar los puntos seleccionados y moverlos al histórico">
+              <span>🗑️</span> <span>Eliminar seleccionados</span>
+            </button>
+            <button type="button" class="btn-gm-secondary" id="btn-gm-export-filtered" title="Descargar puntos visibles como archivo GeoJSON">
+              <span>📥</span> <span>Exportar GeoJSON</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Contenedor con tabla de puntos -->
+        <div class="gm-table-container">
+          <table class="gm-table" id="gm-points-table">
+            <thead>
+              <tr>
+                <th style="width:36px; text-align:center;">✓</th>
+                <th>Código</th>
+                <th>Sector / Manzana</th>
+                <th>Entrevistado / Familia</th>
+                <th>Modelo IFC</th>
+                <th style="width:130px; text-align:right;">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="gm-points-tbody">
+              <!-- Rellenado dinámicamente -->
+            </tbody>
+          </table>
+          <div class="gm-empty-state hidden" id="gm-cat-empty">
+            <span class="gm-empty-icon">📍</span>
+            <p>No se encontraron puntos de encuesta</p>
+            <small>Usa la pestaña <strong>📤 Subir / Importar</strong> para cargar un archivo GeoJSON</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ TAB 2: SUBIR / IMPORTAR GEOJSON ══ -->
+      <div class="gm-panel hidden" id="gm-panel-subir">
+        <!-- Zona de Drop -->
+        <div class="gm-drop-zone" id="gm-drop-zone">
+          <input type="file" id="gm-file-input" accept=".geojson,.json" hidden />
+          <div class="gm-drop-inner" id="gm-drop-inner">
+            <span class="gm-drop-icon">🗺️</span>
+            <p class="gm-drop-label">Arrastra tu archivo <strong>.geojson</strong> aquí</p>
+            <button type="button" class="btn-gm-select" id="btn-gm-select">📂 Seleccionar archivo</button>
+            <a href="./plantilla_encuesta_survey123.geojson" download class="gm-plantilla-link">📥 Descargar plantilla Survey123</a>
+          </div>
+          <!-- Estado: archivo cargado -->
+          <div class="gm-file-loaded hidden" id="gm-file-loaded">
+            <span class="gm-file-icon">📄</span>
+            <div class="gm-file-info">
+              <strong id="gm-file-name">archivo.geojson</strong>
+              <span id="gm-file-stats">0 puntos · 0 sectores</span>
+            </div>
+            <button type="button" class="gm-clear-file" id="gm-clear-file" title="Quitar">✕</button>
+          </div>
+        </div>
+
+        <!-- Vista previa de atributos detectados -->
+        <div class="gm-attrs-preview hidden" id="gm-attrs-preview">
+          <div class="gm-attrs-label">Atributos detectados:</div>
+          <div class="gm-attrs-chips" id="gm-attrs-chips"></div>
+        </div>
+
+        <!-- Vinculación IFC -->
+        <div class="gm-ifc-section" id="gm-ifc-section">
+          <div class="gm-section-label">Vincular a modelo IFC (opcional)</div>
+          <div class="gm-ifc-options">
+            <label class="gm-radio-label">
+              <input type="radio" name="gm-ifc-mode" value="existente" checked />
+              <span>IFC existente</span>
+            </label>
+            <label class="gm-radio-label">
+              <input type="radio" name="gm-ifc-mode" value="nuevo" />
+              <span>Subir nuevo IFC</span>
+            </label>
+            <label class="gm-radio-label">
+              <input type="radio" name="gm-ifc-mode" value="ninguno" />
+              <span>Sin IFC por ahora</span>
+            </label>
+          </div>
+
+          <div id="gm-ifc-existente">
+            <input type="text" class="gm-input" id="gm-ifc-search" placeholder="🔍 Buscar manzana / IFC…" />
+            <div class="gm-ifc-list" id="gm-ifc-list"></div>
+            <div class="gm-selected-ifc hidden" id="gm-selected-ifc">
+              <span class="gm-sel-icon">🏢</span>
+              <span id="gm-selected-ifc-name">—</span>
+              <button type="button" class="gm-desel-btn" id="gm-desel-ifc">✕</button>
+            </div>
+          </div>
+
+          <div class="hidden" id="gm-ifc-nuevo">
+            <input type="file" id="gm-new-ifc-input" accept=".ifc" hidden />
+            <button type="button" class="btn-gm-ifc-file" id="btn-gm-new-ifc">📦 Seleccionar archivo .IFC</button>
+            <span class="gm-ifc-filename" id="gm-new-ifc-name">Ningún archivo</span>
+            <input type="text" class="gm-input" id="gm-new-ifc-nombre" placeholder="Nombre de la manzana / zona" style="margin-top:6px;" />
+          </div>
+        </div>
+
+        <!-- Barra de progreso (oculta hasta importar) -->
+        <div class="gm-progress-area hidden" id="gm-progress-area">
+          <div class="gm-progress-track"><div class="gm-progress-bar" id="gm-progress-bar"></div></div>
+          <span class="gm-progress-msg" id="gm-progress-msg">Procesando…</span>
+        </div>
+
+        <!-- Footer de acciones -->
+        <div class="gm-footer">
+          <button type="button" class="btn-gm-cancel" id="btn-gm-cancel">Cancelar</button>
+          <button type="button" class="btn-gm-import" id="btn-gm-import" disabled>
+            <span id="gm-import-label">🚀 Importar y Vincular</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ══ TAB 3: HISTÓRICO & PAPELERA DE PUNTOS ══ -->
+      <div class="gm-panel hidden" id="gm-panel-historico">
+        <div class="gm-hist-toolbar">
+          <input type="text" class="gm-input" id="gm-hist-search" placeholder="🔍 Buscar por código, fecha o motivo…" />
+          <button type="button" class="btn-gm-secondary" id="btn-gm-hist-refresh" title="Refrescar historial">🔄 Actualizar</button>
+        </div>
+
+        <div class="gm-hist-list" id="gm-hist-list">
+          <!-- Rellenado dinámicamente con carpetas de fechas y puntos eliminados -->
+        </div>
+
+        <div class="gm-empty-state hidden" id="gm-hist-empty">
+          <span class="gm-empty-icon">📜</span>
+          <p>No hay puntos eliminados en el histórico</p>
+          <small>Cualquier punto eliminado se guardará aquí respaldado con fecha, usuario y motivo para poder restaurarlo con 1 clic.</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════ GESTOR DE MODELOS IFC (solo con sesión) ════════ -->
+  <div id="ifc-manager-overlay" class="ifc-manager-overlay hidden" role="dialog" aria-modal="true" aria-label="Gestor de Modelos IFC">
+    <div class="ifc-manager-card">
+      <!-- Header -->
+      <div class="ifcm-header">
+        <div class="gm-title">
+          <span class="gm-icon">🗂️</span>
+          <div>
+            <strong>Gestor de Modelos IFC</strong>
+            <small>Subir · Reemplazar · Archivar · Restaurar — nada se borra: todo va al histórico con respaldo (los puntos eliminados también se restauran aquí)</small>
+          </div>
+        </div>
+        <button type="button" class="gm-close" id="btn-ifcm-close" aria-label="Cerrar">✕</button>
+      </div>
+
+      <!-- Pestañas -->
+      <div class="ifcm-tabs">
+        <button type="button" class="ifcm-tab active" data-ifcm-tab="subir">📤 Subir / Reemplazar</button>
+        <button type="button" class="ifcm-tab" data-ifcm-tab="catalogo">🗄️ Catálogo</button>
+        <button type="button" class="ifcm-tab" data-ifcm-tab="historico">📜 Histórico</button>
+        <button type="button" class="ifcm-export" id="btn-ifcm-export" title="Exportar el registro a CSV (Excel)">📄 CSV</button>
+      </div>
+
+      <!-- ══ TAB: SUBIR / REEMPLAZAR ══ -->
+      <div class="ifcm-panel" id="ifcm-panel-subir">
+        <div class="ifcm-drop-zone" id="ifcm-drop-zone" tabindex="0" aria-label="Zona para arrastrar archivos IFC">
+          <span class="ifcm-drop-icon">📦</span>
+          <p class="ifcm-drop-label">Arrastra aquí tus archivos <strong>.ifc</strong></p>
+          <button type="button" class="btn-gm-select" id="btn-ifcm-select">📂 Seleccionar archivos</button>
+          <p class="ifcm-drop-hint">Puedes soltar varios a la vez (por ejemplo, una entrega completa). Cada archivo se puede dirigir a una manzana/zona o crear un modelo nuevo.</p>
+          <input type="file" id="ifcm-file-input" accept=".ifc" multiple hidden />
+        </div>
+
+        <div class="ifcm-upload-list hidden" id="ifcm-upload-list"></div>
+
+        <div class="ifcm-extra hidden" id="ifcm-extra">
+          <label class="ifcm-extra-label" for="ifcm-motivo">📝 Motivo / nota (queda registrado en el histórico):</label>
+          <input type="text" class="gm-input" id="ifcm-motivo" placeholder="Ej: Entrega 17/10/2026 — actualización de levantamiento" />
+          <div class="gm-progress-area hidden" id="ifcm-progress-area">
+            <div class="gm-progress-track"><div class="gm-progress-bar" id="ifcm-progress-bar"></div></div>
+            <span class="gm-progress-msg" id="ifcm-progress-msg"></span>
+          </div>
+        </div>
+
+        <div class="gm-footer">
+          <button type="button" class="btn-gm-cancel" id="btn-ifcm-limpiar">Quitar todo</button>
+          <button type="button" class="btn-gm-import" id="btn-ifcm-guardar" disabled>💾 Guardar y publicar</button>
+        </div>
+      </div>
+
+      <!-- ══ TAB: CATÁLOGO ══ -->
+      <div class="ifcm-panel hidden" id="ifcm-panel-catalogo">
+        <div class="ifcm-toolbar">
+          <input type="text" class="gm-input" id="ifcm-cat-search" placeholder="🔍 Buscar por nombre, código o archivo…" />
+          <label class="ifcm-toggle"><input type="checkbox" id="ifcm-cat-archivados" /> Ver archivados</label>
+          <button type="button" class="btn-gm-cancel ifcm-sm" id="btn-ifcm-vincular">🔗 Vincular puntos sin modelo</button>
+        </div>
+        <div class="ifcm-resumen" id="ifcm-cat-resumen"></div>
+        <div class="ifcm-cat-list" id="ifcm-cat-list"></div>
+      </div>
+
+      <!-- ══ TAB: HISTÓRICO ══ -->
+      <div class="ifcm-panel hidden" id="ifcm-panel-historico">
+        <div class="ifcm-toolbar">
+          <input type="text" class="gm-input" id="ifcm-hist-search" placeholder="🔍 Filtrar por modelo, archivo o motivo…" />
+        </div>
+        <div class="ifcm-resumen" id="ifcm-hist-resumen"></div>
+        <div class="ifcm-hist-list" id="ifcm-hist-list"></div>
+      </div>
+
+      <!-- Input oculto para reemplazo rápido desde el catálogo -->
+      <input type="file" id="ifcm-replace-input" accept=".ifc" hidden />
+    </div>
+  </div>
+
+  <!-- Diálogo dinámico del gestor (confirmaciones con listas y opciones) -->
+  <div id="ifcm-dialog-overlay" class="ifcm-dialog-overlay hidden" role="dialog" aria-modal="true">
+    <div class="ifcm-dialog-card" id="ifcm-dialog-card"></div>
+  </div>
+
+  <!-- ════════ MODAL FLOTANTE DE EDICIÓN DE FICHA DE PUNTO ════════ -->
+  <div id="modal-editar-punto" class="point-editor-modal-overlay hidden" role="dialog" aria-modal="true" aria-label="Editar Ficha de Vivienda">
+    <div class="point-editor-modal-card">
+      <!-- Header -->
+      <div class="pem-header">
+        <div class="pem-title-wrap">
+          <span class="pem-code-badge" id="pem-code">AND-001</span>
+          <div>
+            <h3 class="pem-title" id="pem-title">Editar Ficha de la Vivienda</h3>
+            <p class="pem-subtitle" id="pem-subtitle">Actualizar datos de encuesta y multimedia</p>
+          </div>
+        </div>
+        <button type="button" class="pem-close-btn" id="btn-pem-close" aria-label="Cerrar">✕</button>
+      </div>
+
+      <!-- Body / Form -->
+      <div class="pem-body">
+        <!-- Pestañas internas del editor -->
+        <div class="pem-tabs">
+          <button type="button" class="pem-tab active" data-pemtab="datos">📝 Datos Encuesta</button>
+          <button type="button" class="pem-tab" data-pemtab="materiales">🧱 Materialidad</button>
+          <button type="button" class="pem-tab" data-pemtab="relato">📜 Historia y Relato</button>
+          <button type="button" class="pem-tab" data-pemtab="media">📸 Fotos y Audios</button>
+          <button type="button" class="pem-tab" data-pemtab="catastral">🏛️ Ficha catastral</button>
+        </div>
+
+        <!-- Tab 1: Datos de la Encuesta -->
+        <div class="pem-tab-content active" id="pem-tab-datos">
+          <div class="pem-grid-2">
+            <div class="form-group">
+              <label for="pem-field-entrevistado">Titular / Familia entrevistada</label>
+              <input type="text" id="pem-field-entrevistado" class="input" placeholder="Ej: Familia Mamani / Juana Quispe" />
+            </div>
+            <div class="form-group">
+              <label for="pem-field-sector">Sector / Comunidad</label>
+              <input type="text" id="pem-field-sector" class="input" placeholder="Ej: Sector Central / San Martín" />
+            </div>
+          </div>
+          <div class="pem-grid-2">
+            <div class="form-group">
+              <label for="pem-field-estudiante">Encuestador / Observador</label>
+              <input type="text" id="pem-field-estudiante" class="input" placeholder="Ej: Equipo BIM / María Quispe" />
+            </div>
+            <div class="form-group">
+              <label for="pem-field-anio">Año de construcción / Antigüedad</label>
+              <input type="text" id="pem-field-anio" class="input" placeholder="Ej: 1968 / Tradicional" />
+            </div>
+          </div>
+
+          <!-- Ojito: visibilidad de ESTA encuesta para el público (solo admin) -->
+          <div class="pem-visibilidad-row" id="pem-visibilidad-row">
+            <div class="pem-visibilidad-info">
+              <span class="pem-visibilidad-eye" id="pem-visibilidad-eye" aria-hidden="true">👁️</span>
+              <div>
+                <strong id="pem-visibilidad-title">Visible para el público</strong>
+                <small id="pem-visibilidad-hint">Si lo apagas, solo lo verás tú (administrador).</small>
+              </div>
+            </div>
+            <label class="toggle active" id="pem-visibilidad-toggle" title="Visible para el público">
+              <input type="checkbox" id="pem-field-visible" checked />
+              <span class="toggle-knob"></span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Tab 2: Materialidad & Conservación -->
+        <div class="pem-tab-content hidden" id="pem-tab-materiales">
+          <div class="pem-grid-2">
+            <div class="form-group">
+              <label for="pem-field-conservacion">Estado de conservación</label>
+              <select id="pem-field-conservacion" class="input">
+                <option value="Bueno">Bueno (Sin patologías graves)</option>
+                <option value="Regular">Regular (Desgaste superficial o fisuras)</option>
+                <option value="Malo">Malo / En riesgo (Daño estructural)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="pem-field-uso">Uso actual</label>
+              <input type="text" id="pem-field-uso" class="input" placeholder="Ej: Vivienda, Comercio" />
+            </div>
+          </div>
+          <div class="pem-grid-2">
+            <div class="form-group">
+              <label for="pem-field-muros">Material de muros</label>
+              <input type="text" id="pem-field-muros" class="input" placeholder="Ej: Adobe tradicional, Piedra" />
+            </div>
+            <div class="form-group">
+              <label for="pem-field-techo">Material de techo</label>
+              <input type="text" id="pem-field-techo" class="input" placeholder="Ej: Teja artesanal, Calamina" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="pem-field-danos">Daños o patologías visibles</label>
+            <textarea id="pem-field-danos" class="input" rows="2" placeholder="Fisuras, humedad, asentamientos..."></textarea>
+          </div>
+        </div>
+
+        <!-- Tab 3: Historia y Relato -->
+        <div class="pem-tab-content hidden" id="pem-tab-relato">
+          <div class="form-group">
+            <label for="pem-field-historia">Relato oral / Testimonio histórico de la vivienda</label>
+            <textarea id="pem-field-historia" class="input" rows="5" placeholder="Historia de construcción por los abuelos, ayni comunal, memoria familiar..."></textarea>
+          </div>
+        </div>
+
+        <!-- Tab 4: Multimedia -->
+        <div class="pem-tab-content hidden" id="pem-tab-media">
+          <!-- Fotos -->
+          <div class="pem-media-block">
+            <div class="pem-section-sub">📷 Fotografías</div>
+            <input type="file" id="pem-fotos-input" accept="image/*" multiple hidden />
+            <button type="button" class="btn btn-outline btn-sm" id="btn-pem-add-fotos">➕ Añadir fotos</button>
+            <div id="pem-fotos-preview" class="ficha-fotos-list" style="margin-top:.5rem;"></div>
+          </div>
+
+          <!-- Audio -->
+          <div class="pem-media-block" style="margin-top:1rem;">
+            <div class="pem-section-sub">🎙️ Galería de Audios & Notas de Voz (WhatsApp / Historias)</div>
+            <input type="file" id="pem-audio-input" accept="audio/*,.opus,.ogg,.m4a,.mp3,.wav,.aac" multiple hidden />
+            <div style="display:flex;gap:8px;align-items:center;margin-top:.3rem;flex-wrap:wrap;">
+              <button type="button" class="btn btn-outline btn-sm" id="btn-pem-add-audio">➕ Añadir notas de voz / audios</button>
+              <span class="hint-text" style="font-size:0.72rem;color:var(--clr-text-2);">Sube audios de WhatsApp, entrevistas o notas de campo (.mp3, .m4a, .opus, .ogg, .wav)</span>
+            </div>
+            <div id="pem-audio-preview" class="ficha-audios-list" style="margin-top:.5rem;"></div>
+          </div>
+
+          <!-- Videos & PDFs -->
+          <div class="pem-grid-2" style="margin-top:1rem;">
+            <div>
+              <div class="pem-section-sub">🎬 Videos</div>
+              <input type="file" id="pem-videos-input" accept="video/mp4,video/webm" multiple hidden />
+              <button type="button" class="btn btn-outline btn-xs" id="btn-pem-add-videos">🎬 Añadir Videos</button>
+              <div id="pem-videos-preview" class="ficha-videos-list" style="margin-top:.4rem;"></div>
+            </div>
+            <div>
+              <div class="pem-section-sub">📄 PDFs / Planos</div>
+              <input type="file" id="pem-pdfs-input" accept="application/pdf" multiple hidden />
+              <button type="button" class="btn btn-outline btn-xs" id="btn-pem-add-pdfs">📄 Añadir PDFs</button>
+              <div id="pem-pdfs-preview" class="ficha-pdfs-list" style="margin-top:.4rem;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 5: Ficha catastral (un PDF por encuesta) -->
+        <div class="pem-tab-content hidden" id="pem-tab-catastral">
+          <div class="pem-media-block">
+            <div class="pem-section-sub">🏛️ Ficha catastral (PDF)</div>
+            <p class="hint-text" style="font-size:0.72rem;color:var(--clr-text-2);margin:0 0 .5rem;">
+              Un solo PDF por encuesta. El público lo verá en la pestaña "📄 Ficha catastral".
+            </p>
+            <input type="file" id="pem-catastral-input" accept="application/pdf" hidden />
+            <button type="button" class="btn btn-outline btn-sm" id="btn-pem-add-catastral">➕ Subir / reemplazar PDF</button>
+            <div id="pem-catastral-preview" class="ficha-pdfs-list" style="margin-top:.5rem;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="pem-footer">
+        <button type="button" class="pem-btn-danger" id="btn-pem-delete" title="Mover este punto al histórico (restaurable desde el Gestor)">🗑️ Eliminar punto</button>
+        <span id="pem-save-status" class="hint-text"></span>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn btn-outline btn-sm" id="btn-pem-cancel">Cancelar</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-pem-save">💾 Guardar Cambios</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
+
