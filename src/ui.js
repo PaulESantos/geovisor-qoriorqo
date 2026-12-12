@@ -29,17 +29,27 @@ export function setupUI(state) {
   // ── Sidebar Collapse ──────────────────────────────────────────────────
   const sidebar = document.getElementById('sidebar');
   const overlay = document.getElementById('sidebar-overlay');
+  const appEl = document.getElementById('app');
 
   const isMobileDrawer = () => window.innerWidth <= 768;
+
+  function syncAppSidebarClass() {
+    if (appEl && sidebar) {
+      appEl.classList.toggle('sidebar-open', !sidebar.classList.contains('collapsed'));
+    }
+  }
+  syncAppSidebarClass();
 
   function openSidebar() {
     sidebar.classList.remove('collapsed');
     if (isMobileDrawer() && overlay) overlay.classList.add('active');
+    syncAppSidebarClass();
   }
 
   function closeSidebar() {
     sidebar.classList.add('collapsed');
     if (overlay) overlay.classList.remove('active');
+    syncAppSidebarClass();
   }
 
   document.getElementById('btn-collapse-sidebar')?.addEventListener('click', closeSidebar);
@@ -112,6 +122,11 @@ export function setupUI(state) {
     src.setTiles([GOOGLE_TILES[currentBaseStyle]]);
     state.map.setPaintProperty('basemap-layer', 'raster-opacity',
       parseFloat(document.getElementById('basemap-opacity')?.value || 1));
+    const isStreets = currentBaseStyle === 'streets';
+    try {
+      state.map.setPaintProperty('basemap-layer', 'raster-saturation', isStreets ? -0.35 : 0);
+      state.map.setPaintProperty('basemap-layer', 'raster-contrast', isStreets ? -0.04 : 0);
+    } catch (_) {}
   }
 
   function setBaseStyle(style) {
@@ -341,16 +356,15 @@ export function setupUI(state) {
         </label>
         <div class="catalog-card-info">
           <div class="catalog-card-header">
-            <span class="catalog-card-name">${esc(entry.name)}</span>
-            <span class="catalog-card-badge ${esc(entry.group)}">${esc(entry.category)}</span>
+            <span class="catalog-card-name" title="${esc(entry.name)}">${esc(entry.name)}</span>
+            <span class="catalog-card-state">Pendiente</span>
           </div>
           <div class="catalog-card-meta">
             <span class="catalog-card-file mono">${esc(entry.file)}</span>
+            <span class="catalog-card-dot">·</span>
             <span class="catalog-card-size">${entry.sizeMB} MB</span>
+            <span class="catalog-card-badge ${esc(entry.group)}">${esc(entry.category)}</span>
           </div>
-        </div>
-        <div class="catalog-card-action">
-          <span class="catalog-card-state">Pendiente</span>
         </div>
       `;
 
@@ -509,9 +523,21 @@ export function setupUI(state) {
     if (btnMd) btnMd.textContent = `Módulos`;
     // Si un grupo no tiene modelos visibles en el catálogo, se desactiva su
     // botón (evita "Módulos (0)" que al pulsarlo no hace nada).
-    if (btnMz) { btnMz.disabled = mz === 0; btnMz.title = mz ? `Cargar Manzanas A-Z+ (${mz})` : 'Sin manzanas en el catálogo'; }
-    if (btnZn) { btnZn.disabled = zn === 0; btnZn.title = zn ? `Cargar Zonas Z1-Z37 (${zn})` : 'Sin zonas en el catálogo'; }
-    if (btnMd) { btnMd.disabled = md === 0; btnMd.title = md ? `Cargar Módulos (${md})` : 'Sin módulos en el catálogo'; }
+    if (btnMz) {
+      btnMz.disabled = mz === 0;
+      btnMz.style.display = mz === 0 ? 'none' : '';
+      btnMz.title = mz ? `Cargar Manzanas A-Z+ (${mz})` : 'Sin manzanas en el catálogo';
+    }
+    if (btnZn) {
+      btnZn.disabled = zn === 0;
+      btnZn.style.display = zn === 0 ? 'none' : '';
+      btnZn.title = zn ? `Cargar Zonas Z1-Z37 (${zn})` : 'Sin zonas en el catálogo';
+    }
+    if (btnMd) {
+      btnMd.disabled = md === 0;
+      btnMd.style.display = md === 0 ? 'none' : '';
+      btnMd.title = md ? `Cargar Módulos (${md})` : 'Sin módulos en el catálogo';
+    }
     // Si un grupo quedó vacío (p. ej. se eliminaron las zonas del servidor),
     // su píldora de filtro se oculta para no mostrar una lista siempre vacía.
     const pillZonas = document.querySelector('.catalog-filter-pill[data-filter="zonas"]');

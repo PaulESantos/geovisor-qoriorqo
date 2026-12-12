@@ -1,5 +1,6 @@
 import maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
+import './style.css';
 import './styles/ui-enhancements.css';
 import { setupUI } from './ui.js';
 import { getSession } from './auth.js';
@@ -38,7 +39,11 @@ const mapStyle = {
       type: 'raster',
       source: 'basemap',
       minzoom: 0,
-      maxzoom: 22
+      maxzoom: 22,
+      paint: {
+        'raster-saturation': -0.35,
+        'raster-contrast': -0.04
+      }
     }
   ]
 };
@@ -57,8 +62,17 @@ state.map = new maplibregl.Map({
 
 state.map.addControl(new maplibregl.ScaleControl({ maxWidth: 110, unit: 'metric' }), 'bottom-left');
 
+const sbCoordsEl = document.getElementById('sb-coords');
+const sbZoomEl = document.getElementById('sb-zoom');
+
 state.map.on('load', () => {
   document.getElementById('sb-status').innerText = 'Mapa listo';
+  if (sbCoordsEl) {
+    sbCoordsEl.textContent = `Lat: ${state.origin[1].toFixed(5)} | Lon: ${state.origin[0].toFixed(5)}`;
+  }
+  if (sbZoomEl) {
+    sbZoomEl.textContent = `Zoom: ${state.map.getZoom().toFixed(1)}`;
+  }
   setupUI(state);
 
   let adminPanelsLoaded = false;
@@ -182,8 +196,6 @@ state.map.on('load', () => {
   } catch (e) { /* herramientas opcionales */ }
 });
 
-const sbCoordsEl = document.getElementById('sb-coords');
-const sbZoomEl = document.getElementById('sb-zoom');
 let coordsRafPending = false;
 let lastLngLat = null;
 
